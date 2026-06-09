@@ -1,0 +1,12 @@
+# .NET build output
+bin/
+obj/
+
+# Generierte Konfiguration (enthält die echte Produktions-URL)
+.env
+Generated/AppConfig.cs
+
+# IDE / OS
+.vs/
+*.user
+.DS_Store

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DashboardFlow</AssemblyName>
+    <RootNamespace>DashboardFlowWin</RootNamespace>
+    <ApplicationIcon></ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2592.51" />
+  </ItemGroup>
+
+  <!-- Produktions-URL wird aus .env in Generated/AppConfig.cs erzeugt (nicht eingecheckt). -->
+  <ItemGroup>
+    <Compile Remove="Generated/**/*.cs" />
+    <Compile Include="Generated/AppConfig.cs" />
+  </ItemGroup>
+
+  <Target Name="GenerateAppConfig" BeforeTargets="CoreCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\generate-config.ps1&quot;" />
+  </Target>
+
+</Project>
